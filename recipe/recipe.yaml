@@ -12,8 +12,12 @@ source:
   sha256: b8d2a0c0cd3f7ec90825fa25a917b5f66073de58033511de015a9e76e4e3d8f7
 
 build:
-  number: 1
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 2
+  script:
+    env:
+      # build_tools/get_tag.py takes the version from the CI tag, and falls back to 0.0.0
+      GITHUB_REF: refs/tags/v${{ version }}
+    content: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   build:
@@ -54,6 +58,7 @@ tests:
         - pytest-mpl
         - matplotlib >=2.2.0
     script:
+      - python -c "import importlib.metadata as m; assert m.version('pmdarima') == '${{ version }}'"
       # one test likely failing due to newer numpy version
       - pytest --pyargs pmdarima.tests --deselect test_pipeline.py::test_pipeline_predict_inverse_transform[True-True-X0-pipeline6]
 
