@@ -17,7 +17,7 @@ build:
     env:
       # build_tools/get_tag.py takes the version from the CI tag, and falls back to 0.0.0
       GITHUB_REF: refs/tags/v${{ version }}
-    content: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    content: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   build:
